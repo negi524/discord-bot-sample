@@ -52,11 +52,18 @@ docker compose up -d --build
 docker compose down
 ```
 
-`docker compose` を使わない場合は、トークンを環境変数で渡して実行できます。
+`docker compose` を使わない場合は、miseタスクで実行できます（`src/.env` を使用）。
+
+```bash
+mise run docker-run    # イメージのビルドと起動（フォアグラウンド）
+mise run docker-stop   # 別ターミナルから停止
+```
+
+mise を使わず直接実行する場合は次のとおりです。
 
 ```bash
 docker build -t discord-bot-sample .
-docker run --rm -e DISCORD_TOKEN=your-bot-token discord-bot-sample
+docker run --rm --env-file src/.env -v ./log:/app/log discord-bot-sample
 ```
 
 ## 開発用コマンド
@@ -69,6 +76,9 @@ docker run --rm -e DISCORD_TOKEN=your-bot-token discord-bot-sample
 | `mise run test` | テストを実行 |
 | `mise run format` | フォーマット（black） |
 | `mise run type-check` | 型チェック（mypy） |
+| `mise run docker-build` | Dockerイメージをビルド |
+| `mise run docker-run` | Dockerコンテナで実行 |
+| `mise run docker-stop` | Dockerコンテナを停止 |
 | `mise run check-all` | フォーマット・型チェック・テストをまとめて実行 |
 
 ## ディレクトリ構成
