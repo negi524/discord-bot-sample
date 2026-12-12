@@ -17,6 +17,19 @@ run = "uv run black src/ tests/"
 description = "プログラムの型チェックを行う"
 run = "uv run mypy -p src"
 
+[tasks.docker-build]
+description = "Dockerイメージをビルドする"
+run = "docker build -t discord-bot-sample ."
+
+[tasks.docker-run]
+description = "Dockerコンテナでプログラムを実行する(src/.envを使用)"
+depends = ["docker-build"]
+run = "docker run --rm --name discord-bot-sample --env-file src/.env -v ./log:/app/log discord-bot-sample"
+
+[tasks.docker-stop]
+description = "起動中のDockerコンテナを停止する"
+run = "docker stop discord-bot-sample"
+
 [tasks.check-all]
 description = "全てまとめてチェックを行う"
 run =[
