@@ -387,7 +387,7 @@ wheels = [
 ]
 
 [[package]]
-name = "python-starter"
+name = "discord-bot-sample"
 version = "2.0.1"
 source = { virtual = "." }
 dependencies = [
