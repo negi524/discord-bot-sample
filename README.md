@@ -42,17 +42,7 @@ uv run python src/main.py
 
 `src/.env` を作成済みの前提です（[認証情報ファイルの作成](#認証情報ファイルの作成)参照）。
 
-```bash
-docker compose up -d --build
-```
-
-ログは `docker compose logs -f bot` で確認できます。停止は次のコマンドです。
-
-```bash
-docker compose down
-```
-
-`docker compose` を使わない場合は、miseタスクで実行できます（`src/.env` を使用）。
+次のmiseタスクで実行できます（`src/.env` を使用）。
 
 ```bash
 mise run docker-run    # イメージのビルドと起動（フォアグラウンド）
@@ -85,7 +75,6 @@ docker run --rm --env-file src/.env -v ./log:/app/log discord-bot-sample
 
 ```text
 Dockerfile   コンテナイメージの定義
-compose.yaml Docker Compose設定
 src/         アプリケーション本体（bot.py: Bot本体 / main.py: エントリポイント）
 tests/       テスト
 log/         ログ出力先
