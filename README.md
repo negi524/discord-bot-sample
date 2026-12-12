@@ -38,6 +38,27 @@ uv run python src/main.py
 
 起動後、Botが参加しているサーバーで `@Bot名 こんにちは` のようにメンションすると、`こんにちは` と返信します。
 
+## Dockerでの実行
+
+`src/.env` を作成済みの前提です（[認証情報ファイルの作成](#認証情報ファイルの作成)参照）。
+
+```bash
+docker compose up -d --build
+```
+
+ログは `docker compose logs -f bot` で確認できます。停止は次のコマンドです。
+
+```bash
+docker compose down
+```
+
+`docker compose` を使わない場合は、トークンを環境変数で渡して実行できます。
+
+```bash
+docker build -t discord-bot-sample .
+docker run --rm -e DISCORD_TOKEN=your-bot-token discord-bot-sample
+```
+
 ## 開発用コマンド
 
 [mise.toml](./mise.toml) にタスクを定義しています。
@@ -53,10 +74,12 @@ uv run python src/main.py
 ## ディレクトリ構成
 
 ```text
-src/        アプリケーション本体（bot.py: Bot本体 / main.py: エントリポイント）
-tests/      テスト
-log/        ログ出力先
-output/     出力ファイル置き場
+Dockerfile   コンテナイメージの定義
+compose.yaml Docker Compose設定
+src/         アプリケーション本体（bot.py: Bot本体 / main.py: エントリポイント）
+tests/       テスト
+log/         ログ出力先
+output/      出力ファイル置き場
 ```
 
 ## バージョンアップ
