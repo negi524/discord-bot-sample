@@ -1,10 +1,11 @@
 [project]
 name = "discord-bot-sample"
-version = "2.0.1"
+version = "2.1.0"
 description = "Sample program for a Discord bot"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
+    "discord-py>=2.7.1",
     "pydantic>=2.11.7",
     "python-dotenv>=1.1.1",
     "pyyaml>=6.0.2",

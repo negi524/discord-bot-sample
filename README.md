@@ -2,7 +2,7 @@
 
 Discord botのサンプルプログラムです。Python + [uv](https://docs.astral.sh/uv/) で構築しています。
 
-> 現在はテンプレートから作成した初期状態で、Discord連携の実装はこれから追加していきます。
+メンションされると、その内容（メンション部分を除いた本文）をそのまま返信するシンプルなBotです。
 
 ## 必要なもの
 
@@ -15,19 +15,28 @@ Discord botのサンプルプログラムです。Python + [uv](https://docs.ast
 uv sync
 ```
 
+### Discord Botの準備
+
+1. [Discord Developer Portal](https://discord.com/developers/applications) でアプリケーションを作成し、Botを追加する
+2. Botの設定で **MESSAGE CONTENT INTENT** を有効にする（メッセージ本文の取得に必須）
+3. Botのトークンを発行する
+4. OAuth2のURL Generatorで `bot` スコープと `Send Messages` / `Read Message History` 権限を選び、生成したURLからBotをサーバーに招待する
+
 ### 認証情報ファイルの作成
 
 ```bash
 cp src/.env.sample src/.env
 ```
 
-`src/.env` に必要な値を記載してください（Botトークンなどの秘匿情報はコミットしないこと）。
+`src/.env` の `DISCORD_TOKEN` にBotのトークンを設定してください（トークンはコミットしないこと）。
 
 ## 実行
 
 ```bash
 uv run python src/main.py
 ```
+
+起動後、Botが参加しているサーバーで `@Bot名 こんにちは` のようにメンションすると、`こんにちは` と返信します。
 
 ## 開発用コマンド
 
@@ -44,7 +53,7 @@ uv run python src/main.py
 ## ディレクトリ構成
 
 ```text
-src/        アプリケーション本体
+src/        アプリケーション本体（bot.py: Bot本体 / main.py: エントリポイント）
 tests/      テスト
 log/        ログ出力先
 output/     出力ファイル置き場
